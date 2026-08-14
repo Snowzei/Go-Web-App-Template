@@ -5,7 +5,7 @@ CMD_DIR     := ./cmd/server
 CONFIG      := configs/config.local.json
 COVERAGE    := coverage.out coverage.html
 
-.PHONY: build run test test-coverage lint fmt vet tidy clean
+.PHONY: build run test test-coverage lint fmt vet tidy clean from-fresh
 
 # Build the app
 build:
@@ -45,3 +45,8 @@ tidy:
 # Remove build and coverage artifacts
 clean:
 	rm -rf $(BUILD_DIR) $(COVERAGE)
+
+from-fresh:
+	rm -rf .git/
+	find . -type f -iname 'README*' -delete
+	rm LICENSE

@@ -1,5 +1,8 @@
 # Build artifacts
-/bin/
+/bin
+
+# Log artifacts
+/log
 
 # Test / coverage artifacts
 coverage.out
