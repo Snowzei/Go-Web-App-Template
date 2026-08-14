@@ -1,4 +1,0 @@
-{"time":"2026-08-13T22:16:29.773204856+01:00","level":"INFO","msg":"starting server","addr":"0.0.0.08080"}
-{"time":"2026-08-13T22:17:01.127808796+01:00","level":"INFO","msg":"starting server","addr":"0.0.0.0:8080"}
-{"time":"2026-08-13T22:17:13.026795851+01:00","level":"INFO","msg":"shutdown signal received"}
-{"time":"2026-08-13T22:17:13.026865596+01:00","level":"INFO","msg":"shutting down server"}
