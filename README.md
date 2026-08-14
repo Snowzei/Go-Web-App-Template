@@ -1,4 +1,4 @@
-# go-web-template
+# Go Web App Template
 
 A blank-slate Go web app following the community-standard [`golang-standards/project-layout`](https://github.com/golang-standards/project-layout) conventions. It boots an HTTP server that serves one empty page, reads its port/host from a JSON config file, and has VS Code wired up for formatting, linting, and test coverage out of the box.
 
