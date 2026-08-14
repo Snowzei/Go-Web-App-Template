@@ -1,0 +1,13 @@
+# Build artifacts
+/bin/
+
+# Test / coverage artifacts
+coverage.out
+coverage.html
+*.test
+
+# Editor / OS
+.DS_Store
+
+# Dev config file
+configs/config.local.json
