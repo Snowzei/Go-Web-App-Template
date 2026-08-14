@@ -26,7 +26,7 @@ func TestNewRouter(t *testing.T) {
 		{
 			name:   "health",
 			method: http.MethodGet,
-			path:   "/healthz",
+			path:   "/api/healthz",
 			want:   http.StatusOK,
 		},
 		{

@@ -88,7 +88,7 @@ func TestNew(t *testing.T) {
 	t.Run("registers routes", func(t *testing.T) {
 		s := New(":8080", nil)
 
-		req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+		req := httptest.NewRequest(http.MethodGet, "/api/healthz", nil)
 		rec := httptest.NewRecorder()
 
 		s.httpServer.Handler.ServeHTTP(rec, req)
