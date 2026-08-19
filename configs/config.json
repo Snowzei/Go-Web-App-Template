@@ -4,6 +4,7 @@
     "port": 443
   },
   "logging": {
+    "log_level": "info",
     "writeLogs": true,
     "logFilePath": "/var/log/webapp/webapp.log"
   }

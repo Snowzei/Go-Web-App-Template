@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
+	"strings"
 	"syscall"
 	"time"
 
@@ -31,7 +32,6 @@ func run(args []string) error {
 	if err := fs.Parse(args); err != nil {
 		return fmt.Errorf("parsing flags: %w", err)
 	}
-
 	// Load config
 	cfg, err := config.Load(*configPath)
 	if err != nil {
@@ -62,7 +62,24 @@ func run(args []string) error {
 		writer = logFile
 	}
 
-	logger := slog.New(slog.NewJSONHandler(writer, nil))
+	// Set logger level
+	logLevel := strings.ToLower(cfg.Get("logging.log_level", "info"))
+	logLeveller := new(slog.LevelVar)
+	switch logLevel {
+	case "debug":
+		logLeveller.Set(slog.LevelDebug)
+	case "info":
+		logLeveller.Set(slog.LevelInfo)
+	case "warn":
+		logLeveller.Set(slog.LevelWarn)
+	case "error":
+		logLeveller.Set(slog.LevelError)
+	}
+
+	// Create Logger
+	logger := slog.New(slog.NewJSONHandler(writer, &slog.HandlerOptions{
+		Level: logLeveller,
+	}))
 
 	// Create server obj
 	srv := server.New(cfg.Get("server.host", "0.0.0.0")+":"+cfg.Get("server.port", "443"), logger)
